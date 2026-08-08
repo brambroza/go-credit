@@ -3,6 +3,7 @@ import { Route, Routes, BrowserRouter as Router, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet';
 import { ThemeProvider } from 'next-themes';
 import ScrollToTop from './components/ScrollToTop';
+import AnalyticsTracker from './components/AnalyticsTracker';
 import HomePage from './pages/HomePage';
 import { ForgotPasswordPage, LoginPage, RegisterPage, VerifyEmailPage } from './pages/AuthPages';
 import DashboardPage from './pages/app/DashboardPage';
@@ -41,6 +42,7 @@ function App() {
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             <Router>
                 <ScrollToTop />
+                <AnalyticsTracker />
                 <Routes>
                     <Route path="/" element={<HomePage />} />
                     <Route path="/login" element={<LoginPage />} />
