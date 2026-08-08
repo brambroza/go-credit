@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Sora:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "IBM Plex Sans Thai", "DM Sans", sans-serif;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: "Sora", "IBM Plex Sans Thai", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+@layer base {
+  :root {
+    --background: 180 25% 98%;
+    --foreground: 200 20% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 200 20% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 20% 12%;
+    --primary: 175 77% 26%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 180 20% 94%;
+    --secondary-foreground: 200 20% 16%;
+    --muted: 180 18% 95%;
+    --muted-foreground: 200 10% 42%;
+    --accent: 175 45% 92%;
+    --accent-foreground: 175 77% 20%;
+    --destructive: 0 74% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 71% 36%;
+    --warning: 38 92% 50%;
+    --border: 190 16% 88%;
+    --input: 190 16% 88%;
+    --ring: 175 77% 26%;
+    --radius: 0.9rem;
+    --sidebar-background: 195 40% 12%;
+    --sidebar-foreground: 190 20% 82%;
+    --sidebar-primary: 175 70% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 195 35% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 195 30% 20%;
+    --sidebar-ring: 175 70% 40%;
+  }
+  .dark {
+    --background: 200 30% 7%;
+    --foreground: 180 15% 94%;
+    --card: 200 26% 10%;
+    --card-foreground: 180 15% 94%;
+    --popover: 200 26% 10%;
+    --popover-foreground: 180 15% 94%;
+    --primary: 174 60% 42%;
+    --primary-foreground: 200 40% 6%;
+    --secondary: 200 20% 16%;
+    --secondary-foreground: 180 15% 94%;
+    --muted: 200 20% 15%;
+    --muted-foreground: 190 12% 62%;
+    --accent: 200 24% 18%;
+    --accent-foreground: 174 60% 62%;
+    --destructive: 0 65% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 60% 44%;
+    --warning: 38 90% 55%;
+    --border: 200 18% 20%;
+    --input: 200 18% 20%;
+    --ring: 174 60% 42%;
+    --sidebar-background: 200 32% 8%;
+    --sidebar-foreground: 190 15% 78%;
+    --sidebar-primary: 174 60% 45%;
+    --sidebar-primary-foreground: 200 40% 6%;
+    --sidebar-accent: 200 22% 15%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 200 20% 18%;
+    --sidebar-ring: 174 60% 45%;
+  }
+  * {
+    @apply border-border;
+  }
+}
+
+.glass {
+  background: linear-gradient(140deg, hsl(var(--card) / 0.86), hsl(var(--card) / 0.62));
+  backdrop-filter: blur(14px);
+  border: 1px solid hsl(var(--border) / 0.8);
+  box-shadow: 0 10px 30px -18px hsl(195 40% 20% / 0.35);
+}
+
+.grid-noise {
+  background-image: radial-gradient(hsl(var(--primary) / 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Soft colour blobs behind the hero, moved by GSAP on scroll. */
+.glow-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Sticky header gains depth once the page scrolls (toggled by ScrollTrigger). */
+.site-header {
+  transition: box-shadow 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 12px 40px -28px hsl(var(--foreground) / 0.55);
+  background-color: hsl(var(--background) / 0.92);
+}
+
+/* Cards lift on hover to match the GSAP entrance language. */
+.lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 50px -34px hsl(var(--primary) / 0.65);
+}
+
+/* SplitText line wrappers: `mask: lines` clips the incoming line, so each line
+   needs breathing room or Thai tone marks and upper vowels get cut off. */
+.gsap-line {
+  will-change: transform;
+  padding-block: 0.08em;
+}
+
+/* Thai headings need looser tracking and taller lines than the Latin display
+   face assumes — สระบน/วรรณยุกต์ sit above the x-height and collide otherwise. */
+.th-heading {
+  letter-spacing: 0;
+  word-break: break-word;
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Only pre-hide when the GSAP bundle actually booted, so a failed script
+     never leaves the page blank. */
+  [data-gsap='ready'] [data-reveal] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift:hover {
+    transform: none;
+  }
+}
