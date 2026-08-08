@@ -90,8 +90,26 @@ function extractRoutes(appJsxPath) {
 	}
 }
 
+const REACT_FILE_EXTENSIONS = new Set(['.jsx', '.tsx', '.js', '.ts']);
+
+/**
+ * Recursively collect React source files under a directory.
+ * Nested route folders (e.g. src/pages/app) must be walked, and directory
+ * entries must never be handed to readFileSync — that throws EISDIR.
+ *
+ * @param {string} dir Absolute path of the directory to walk.
+ * @returns {string[]} Absolute paths of React source files.
+ */
 function findReactFiles(dir) {
-	return fs.readdirSync(dir).map(item => path.join(dir, item));
+	return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+		const fullPath = path.join(dir, entry.name);
+
+		if (entry.isDirectory()) {
+			return findReactFiles(fullPath);
+		}
+
+		return REACT_FILE_EXTENSIONS.has(path.extname(entry.name)) ? [fullPath] : [];
+	});
 }
 
 function extractHelmetData(content, filePath, routes) {
